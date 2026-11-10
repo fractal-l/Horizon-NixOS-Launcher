@@ -1,0 +1,28 @@
+# Nix build results and development environments
+/result
+/result-*
+/.direnv/
+/.devenv/
+/.cache/
+/.local/
+/target/
+
+# Temporary files and logs
+*.log
+*.tmp
+*.part
+*.swp
+*~
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# IMPORTANT: commit flake.lock. It pins dependencies for other computers.
