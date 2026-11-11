@@ -17,7 +17,9 @@ nix run
 
 `nix develop` prepares the required NixOS runtime and prints available commands.
 `nix run` downloads the Horizon launcher on the first run and starts it. It uses
-`steam-run` to handle prebuilt Linux binaries on NixOS.
+an isolated Steam-compatible filesystem to handle prebuilt Linux binaries on
+NixOS. That runtime now also contains the PulseAudio/ALSA and PipeWire/ALSA
+bridges that a prebuilt Horizon client needs to reach KDE's audio server.
 
 To install a menu shortcut under **KDE Applications → Games** (and download the
 launcher without opening it), run this in the extracted project directory:
@@ -74,6 +76,10 @@ Java mods. The project is unofficial and is not affiliated with Mojang.
 
 ## Troubleshooting
 
+- **Audio output:** Horizon's ALSA backend is routed through KDE's default
+  PipeWire/PulseAudio output, including USB headsets. Select **System Default**
+  in the game's sound settings. The compatibility libraries and ALSA routing
+  are confined to this launcher; no NixOS system configuration is changed.
 - If Nix complains that flakes are disabled, use `nix --extra-experimental-features
   'nix-command flakes' develop` once, or enable flakes in your NixOS config.
 - If the GitHub API is temporarily unavailable or rate-limited, retry the explicit

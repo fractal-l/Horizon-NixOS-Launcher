@@ -101,7 +101,7 @@ launch() {
   binary="$(find -L "$data_dir/current" -type f -name horizon-launcher -print -quit)"
   [[ -n "$binary" ]] || fail "Launcher binary is missing; run 'nix run .#update'."
   say "Starting Horizon Launcher through the NixOS compatibility runtime..."
-  exec steam-run "$binary" "$@"
+  exec "${HORIZON_STEAM_RUN:-steam-run}" "$binary" "$@"
 }
 
 case "${1:-launch}" in
