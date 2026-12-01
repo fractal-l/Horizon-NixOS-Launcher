@@ -3,7 +3,7 @@
 set -euo pipefail
 
 readonly ASSET_NAME="horizon-launcher-linux-x86_64.tar.gz"
-readonly REPOSITORY="horizon-rust/horizon"
+readonly REPOSITORY="gerdaroot/Horizon-Offline-Launcher"
 readonly GITHUB_API="https://api.github.com/repos/${REPOSITORY}"
 readonly GITHUB_RELEASES="https://github.com/${REPOSITORY}/releases/download"
 
